@@ -1,0 +1,384 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#102544">
+    <title>Arina Traditional Restaurant</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Nunito+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+
+    <header class="header">
+        <div class="nav-container">
+
+            <a href="#home" class="logo">
+                <span class="logo-symbol">❖</span>
+                <span class="logo-name">ARINA</span>
+                <span class="logo-subtitle" data-i18n="brand">
+                    Traditional Restaurant
+                </span>
+            </a>
+
+            <button id="toggle" class="mobile-toggle"
+                aria-label="Navigation menu"
+                aria-controls="nav"
+                aria-expanded="false">
+                ☰
+            </button>
+
+            <nav id="nav">
+                <a href="#home" data-i18n="navHome">Home</a>
+                <a href="#about" data-i18n="navAbout">About</a>
+                <a href="#menu" data-i18n="navMenu">Menu</a>
+                <a href="#events" data-i18n="navEvents">Celebrations</a>
+                <a href="#contact" data-i18n="navContact">Location</a>
+                <a href="#book" class="nav-book" data-i18n="navBook">
+                    Reserve
+                </a>
+            </nav>
+
+            <div class="languages" aria-label="Language">
+                <button data-lang="en" class="active">EN</button>
+                <button data-lang="ru">RU</button>
+                <button data-lang="kk">KZ</button>
+            </div>
+
+        </div>
+    </header>
+
+
+    <!-- HERO SECTION -->
+
+    <main>
+
+        <section id="home" class="hero">
+
+            <div class="hero-content">
+
+                <div class="ornament">──── ❖ ────</div>
+
+                <p class="eyebrow" data-i18n="heroLabel">
+                    The Heart of Kazakh Hospitality
+                </p>
+
+                <h1 data-i18n="heroTitle">
+                    A Taste of Tradition
+                </h1>
+
+                <p class="hero-description" data-i18n="heroDescription">
+                    Authentic cuisine. Timeless hospitality.
+                    Discover the rich flavours of Kazakhstan.
+                </p>
+
+                <div class="hero-buttons">
+
+                    <a href="#book" class="btn btn-gold"
+                        data-i18n="reserve">
+                        Reserve a Table
+                    </a>
+
+                    <a href="#menu" class="btn btn-outline"
+                        data-i18n="explore">
+                        Explore Our Menu
+                    </a>
+
+                </div>
+
+            </div>
+
+            <a href="#about" class="scroll-down"
+                aria-label="Scroll down">↓</a>
+
+        </section>
+
+
+        <!-- ABOUT SECTION -->
+
+        <section id="about" class="section about">
+
+            <div class="container about-grid">
+
+                <div class="about-image reveal">
+                    <img src="images/about.png"
+                        alt="Traditional Kazakh dining table"
+                        loading="lazy">
+                </div>
+
+                <div class="about-content reveal">
+
+                    <p class="eyebrow" data-i18n="aboutLabel">
+                        Our Heritage
+                    </p>
+
+                    <h2 data-i18n="aboutTitle">
+                        Where Tradition Meets Taste
+                    </h2>
+
+                    <div class="gold-line"></div>
+
+                    <p data-i18n="aboutText">
+                        At Arina, we celebrate the rich culinary
+                        heritage of Kazakhstan. Every dish is
+                        inspired by traditional recipes, generous
+                        hospitality and the joy of sharing a meal.
+                    </p>
+
+                    <p data-i18n="aboutText2">
+                        From comforting family favourites to
+                        beautifully prepared traditional dishes,
+                        our table is always open to you.
+                    </p>
+
+                    <a href="#menu" class="text-link"
+                        data-i18n="discover">
+                        Discover Our Cuisine →
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- TRADITIONAL DIVIDER -->
+
+        <div class="pattern-divider" aria-hidden="true">
+            ❖ ◇ ❖ ◇ ❖ ◇ ❖ ◇ ❖ ◇ ❖
+        </div>
+
+
+        <!-- MENU SECTION -->
+
+        <section id="menu" class="section menu-section">
+
+            <div class="container">
+
+                <div class="section-heading reveal">
+
+                    <p class="eyebrow" data-i18n="menuLabel">
+                        Crafted With Passion
+                    </p>
+
+                    <h2 data-i18n="menuTitle">
+                        Our Signature Dishes
+                    </h2>
+
+                    <div class="ornament">──── ❖ ────</div>
+
+                    <p data-i18n="menuDescription">
+                        Explore the authentic flavours of Central Asia.
+                    </p>
+
+                </div>
+
+                <div class="filters">
+
+                    <button data-cat="all" class="active"
+                        data-i18n="filterAll">All Dishes</button>
+
+                    <button data-cat="main"
+                        data-i18n="filterMain">Main Dishes</button>
+
+                    <button data-cat="grill"
+                        data-i18n="filterGrill">Grill & Bakery</button>
+
+                    <button data-cat="sweet"
+                        data-i18n="filterSweet">Sweets & Drinks</button>
+
+                </div>
+
+                <div id="dishes" class="dishes-grid"></div>
+
+            </div>
+
+        </section>
+
+
+        <!-- CELEBRATIONS SECTION -->
+
+        <section id="events" class="events">
+
+            <div class="events-content reveal">
+
+                <p class="eyebrow" data-i18n="eventsLabel">
+                    Make Memories With Us
+                </p>
+
+                <h2 data-i18n="eventsTitle">
+                    Celebrate Your Special Moments
+                </h2>
+
+                <div class="ornament">──── ❖ ────</div>
+
+                <p data-i18n="eventsDescription">
+                    From intimate family gatherings to birthdays
+                    and private celebrations, experience the warmth
+                    of traditional Kazakh hospitality.
+                </p>
+
+                <a href="#book" class="btn btn-gold"
+                    data-i18n="planEvent">
+                    Plan Your Celebration
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- RESERVATION SECTION -->
+
+        <section id="book" class="section booking-section">
+
+            <div class="container booking-container">
+
+                <div class="section-heading reveal">
+
+                    <p class="eyebrow" data-i18n="bookingLabel">
+                        Your Table Awaits
+                    </p>
+
+                    <h2 data-i18n="bookingTitle">
+                        Reserve Your Table
+                    </h2>
+
+                    <div class="ornament">──── ❖ ────</div>
+
+                    <p data-i18n="bookingDescription">
+                        Make your next dining experience memorable.
+                    </p>
+
+                </div>
+
+                <form id="form" class="booking-form">
+
+                    <label>
+                        <span data-i18n="name">Your Name</span>
+                        <input type="text" name="name"
+                            autocomplete="name"
+                            maxlength="100" required>
+                    </label>
+
+                    <label>
+                        <span data-i18n="date">Select Date</span>
+                        <input type="date" name="date"
+                            id="booking-date" required>
+                    </label>
+
+                    <label>
+                        <span data-i18n="time">Select Time</span>
+                        <input type="time" name="time"
+                            min="11:00" max="22:00"
+                            value="19:00" required>
+                    </label>
+
+                    <label>
+                        <span data-i18n="guests">Number of Guests</span>
+                        <input type="number" name="guests"
+                            min="1" max="20" value="2" required>
+                    </label>
+
+                    <label class="full-width">
+                        <span data-i18n="requests">Special Requests</span>
+                        <textarea name="requests" rows="4"
+                            maxlength="500"></textarea>
+                    </label>
+
+                    <button type="submit"
+                        class="btn btn-gold full-width"
+                        data-i18n="requestBooking">
+                        Request Reservation
+                    </button>
+
+                    <p id="status" class="full-width"
+                        role="status" aria-live="polite"></p>
+
+                </form>
+
+            </div>
+
+        </section>
+
+
+        <!-- LOCATION SECTION -->
+
+        <section id="contact" class="location-section">
+
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <p class="eyebrow" data-i18n="locationLabel">
+                        Find Us
+                    </p>
+
+                    <h2 data-i18n="locationTitle">Visit Almaty</h2>
+
+                    <div class="ornament">──── ❖ ────</div>
+
+                    <p data-i18n="location">
+                        Almaty, Kazakhstan
+                    </p>
+
+                </div>
+
+                <div class="map-container">
+
+                    <iframe
+                        title="Map of Almaty, Kazakhstan"
+                        src="https://maps.google.com/maps?q=Almaty%2C%20Kazakhstan&t=&z=12&ie=UTF8&iwloc=&output=embed"
+                        loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade"
+                        allowfullscreen>
+                    </iframe>
+
+                </div>
+
+                <a class="btn btn-gold map-button"
+                    href="https://www.google.com/maps/search/?api=1&query=Almaty%2C+Kazakhstan"
+                    target="_blank" rel="noopener noreferrer"
+                    data-i18n="viewMap">
+                    View on Google Maps
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer class="footer">
+
+        <div class="footer-logo">❖ ARINA ❖</div>
+
+        <p data-i18n="brand">Traditional Restaurant</p>
+
+        <p class="footer-tagline" data-i18n="tagline">
+            Tradition. Taste. Hospitality.
+        </p>
+
+        <div class="footer-line"></div>
+
+        <p class="sample-label">Sample Website</p>
+
+    </footer>
+
+    <button id="back-top" aria-label="Back to top">↑</button>
+
+</body>
+</html>

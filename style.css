@@ -1,0 +1,954 @@
+
+/* =================================
+   ARINA TRADITIONAL RESTAURANT
+   GLOBAL DESIGN SYSTEM
+================================= */
+
+:root {
+    --navy: #102544;
+    --navy-dark: #09182d;
+    --white: #ffffff;
+    --gold: #c5a059;
+    --gold-light: #e1c58d;
+    --cream: #f5efe3;
+    --burgundy: #722f37;
+    --charcoal: #252525;
+    --muted: #6b7078;
+    --border: #e2ddd3;
+    --heading: 'Cormorant Garamond', Georgia, serif;
+    --body: 'Nunito Sans', Arial, sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 110px;
+}
+
+body {
+    font-family: var(--body);
+    color: var(--charcoal);
+    background: var(--white);
+    line-height: 1.8;
+}
+
+body, button, input, textarea {
+    font-family: var(--body);
+}
+
+button, a, input, textarea {
+    -webkit-tap-highlight-color: transparent;
+}
+
+button {
+    cursor: pointer;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+img {
+    display: block;
+    width: 100%;
+}
+
+h1, h2, h3 {
+    font-family: var(--heading);
+    font-weight: 600;
+    line-height: 1.12;
+}
+
+h2 {
+    font-size: clamp(2.4rem, 5vw, 3.8rem);
+    color: var(--navy);
+}
+
+.container {
+    width: min(1200px, 90%);
+    margin: 0 auto;
+}
+
+.section {
+    padding: 100px 0;
+}
+
+.eyebrow {
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    color: #87662e;
+    margin-bottom: 16px;
+}
+
+.ornament {
+    color: var(--gold);
+    font-size: 1.3rem;
+    letter-spacing: 5px;
+    margin: 18px 0;
+}
+
+.gold-line {
+    width: 70px;
+    height: 2px;
+    background: var(--gold);
+    margin: 25px 0;
+}
+
+.section-heading {
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto 45px;
+}
+
+.section-heading p:not(.eyebrow) {
+    color: var(--muted);
+}
+
+
+/* =================================
+   NAVIGATION
+================================= */
+
+.header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: var(--navy);
+    border-bottom: 1px solid var(--gold);
+    box-shadow: 0 4px 20px #00000015;
+}
+
+.nav-container {
+    width: min(1400px, 92%);
+    min-height: 92px;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+}
+
+.logo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: var(--gold);
+    flex-shrink: 0;
+    line-height: 1.1;
+}
+
+.logo-symbol {
+    font-size: 18px;
+}
+
+.logo-name {
+    font-family: var(--heading);
+    font-size: 2rem;
+    font-weight: 700;
+    letter-spacing: 6px;
+}
+
+.logo-subtitle {
+    color: var(--white);
+    font-size: 0.58rem;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-top: 5px;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 23px;
+}
+
+nav a {
+    position: relative;
+    color: var(--white);
+    font-size: 0.88rem;
+    font-weight: 600;
+    transition: color 0.3s;
+}
+
+nav a:hover {
+    color: var(--gold);
+}
+
+nav a:not(.nav-book)::after {
+    content: '';
+    position: absolute;
+    bottom: -6px;
+    left: 0;
+    width: 0;
+    height: 1px;
+    background: var(--gold);
+    transition: width 0.3s;
+}
+
+nav a:hover::after {
+    width: 100%;
+}
+
+nav .nav-book {
+    padding: 10px 20px;
+    border: 1px solid var(--gold);
+    color: var(--gold-light);
+}
+
+nav .nav-book:hover {
+    background: var(--gold);
+    color: var(--navy);
+}
+
+.languages {
+    display: flex;
+    gap: 4px;
+}
+
+.languages button {
+    color: var(--white);
+    background: transparent;
+    border: 1px solid transparent;
+    padding: 5px 7px;
+    font-size: 0.75rem;
+    transition: 0.3s;
+}
+
+.languages button.active {
+    border-color: var(--gold);
+    color: var(--gold-light);
+}
+
+.mobile-toggle {
+    display: none;
+    color: var(--gold);
+    background: none;
+    border: 0;
+    font-size: 1.8rem;
+}
+
+
+/* =================================
+   BUTTONS
+================================= */
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 50px;
+    padding: 14px 30px;
+    border: 1px solid transparent;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    transition: background 0.3s,
+                color 0.3s,
+                transform 0.3s,
+                box-shadow 0.3s;
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+}
+
+.btn-gold {
+    background: var(--gold);
+    color: var(--navy-dark);
+    border-color: var(--gold);
+}
+
+.btn-gold:hover {
+    background: var(--gold-light);
+    box-shadow: 0 8px 25px #00000020;
+}
+
+.btn-outline {
+    border-color: var(--white);
+    color: var(--white);
+    background: transparent;
+}
+
+.btn-outline:hover {
+    background: var(--white);
+    color: var(--navy);
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+    outline: 3px solid var(--gold);
+    outline-offset: 4px;
+}
+
+
+/* =================================
+   HERO
+================================= */
+
+.hero {
+    position: relative;
+    min-height: 88vh;
+    min-height: 88svh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 100px 20px;
+    text-align: center;
+    color: var(--white);
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(9, 24, 45, 0.88),
+            rgba(16, 37, 68, 0.48),
+            rgba(9, 24, 45, 0.80)
+        ),
+        url('images/hero.png') center/cover no-repeat;
+
+    background-color: var(--navy);
+}
+
+.hero-content {
+    max-width: 900px;
+    animation: heroEntrance 1.2s ease both;
+}
+
+.hero .eyebrow {
+    color: var(--gold-light);
+    letter-spacing: 4px;
+}
+
+.hero h1 {
+    font-size: clamp(3.5rem, 8vw, 7rem);
+    color: var(--white);
+    font-weight: 600;
+    margin: 20px 0;
+}
+
+.hero-description {
+    font-size: clamp(1rem, 2vw, 1.2rem);
+    max-width: 620px;
+    margin: 0 auto 35px;
+    color: #f1f1f1;
+}
+
+.hero-buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.scroll-down {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: var(--gold);
+    font-size: 2rem;
+    animation: bounce 2s infinite;
+}
+
+@keyframes heroEntrance {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes bounce {
+    0%, 100% {
+        translate: 0 0;
+    }
+    50% {
+        translate: 0 8px;
+    }
+}
+
+
+/* =================================
+   ABOUT
+================================= */
+
+.about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 80px;
+}
+
+.about-image {
+    position: relative;
+}
+
+.about-image::before {
+    content: '';
+    position: absolute;
+    inset: 15px -15px -15px 15px;
+    border: 2px solid var(--gold);
+    pointer-events: none;
+}
+
+.about-image img {
+    position: relative;
+    height: 480px;
+    object-fit: cover;
+    background: var(--cream);
+}
+
+.about-content p:not(.eyebrow) {
+    margin-bottom: 20px;
+    color: var(--muted);
+}
+
+.text-link {
+    display: inline-block;
+    color: #87662e;
+    font-weight: 700;
+    margin-top: 10px;
+    border-bottom: 1px solid var(--gold);
+}
+
+.pattern-divider {
+    background: var(--navy);
+    color: var(--gold);
+    text-align: center;
+    padding: 12px;
+    font-size: 1.4rem;
+    letter-spacing: 14px;
+    white-space: nowrap;
+    overflow: hidden;
+}
+
+
+/* =================================
+   FOOD MENU
+================================= */
+
+.menu-section {
+    background: var(--cream);
+}
+
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 45px;
+}
+
+.filters button {
+    padding: 11px 23px;
+    background: transparent;
+    border: 1px solid #c9bda8;
+    color: var(--navy);
+    font-size: 0.85rem;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.filters button:hover,
+.filters button.active {
+    background: var(--navy);
+    color: var(--white);
+    border-color: var(--navy);
+}
+
+.dishes-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px;
+}
+
+.dish-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    overflow: hidden;
+    box-shadow: 0 5px 20px #10254408;
+    transition: transform 0.35s, box-shadow 0.35s;
+    animation: cardEntrance 0.45s ease both;
+}
+
+.dish-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 15px 35px #10254415;
+}
+
+.dish-image {
+    position: relative;
+    height: 235px;
+    overflow: hidden;
+    background: var(--navy);
+}
+
+.dish-image img {
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s;
+}
+
+.dish-card:hover img {
+    transform: scale(1.07);
+}
+
+.dish-category {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    padding: 5px 12px;
+    background: var(--burgundy);
+    color: var(--white);
+    font-size: 0.68rem;
+    letter-spacing: 0.8px;
+}
+
+.dish-info {
+    padding: 24px;
+}
+
+.dish-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.dish-title h3 {
+    color: var(--navy);
+    font-size: 1.8rem;
+}
+
+.dish-price {
+    color: #87662e;
+    font-size: 1rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.dish-info p {
+    font-size: 0.9rem;
+    color: var(--muted);
+}
+
+@keyframes cardEntrance {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* =================================
+   CELEBRATIONS
+================================= */
+
+.events {
+    min-height: 580px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 100px 5%;
+    text-align: center;
+
+    background:
+        linear-gradient(
+            rgba(9, 24, 45, 0.76),
+            rgba(9, 24, 45, 0.86)
+        ),
+        url('images/celebration.png') center/cover no-repeat;
+
+    background-color: var(--navy);
+    color: var(--white);
+}
+
+.events-content {
+    max-width: 800px;
+}
+
+.events .eyebrow {
+    color: var(--gold-light);
+}
+
+.events h2 {
+    color: var(--white);
+}
+
+.events p:not(.eyebrow) {
+    max-width: 600px;
+    margin: 20px auto 30px;
+}
+
+
+/* =================================
+   RESERVATION
+================================= */
+
+.booking-section {
+    background: var(--white);
+}
+
+.booking-container {
+    max-width: 850px;
+}
+
+.booking-form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    padding: 40px;
+    background: var(--cream);
+    border-top: 3px solid var(--gold);
+    box-shadow: 0 10px 40px #1025440d;
+}
+
+.booking-form label {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    color: var(--navy);
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
+.booking-form input,
+.booking-form textarea {
+    width: 100%;
+    min-width: 0;
+    background: var(--white);
+    border: 1px solid #d3ccbf;
+    color: var(--charcoal);
+    padding: 14px;
+    font-size: 1rem;
+    border-radius: 0;
+}
+
+.booking-form textarea {
+    resize: vertical;
+}
+
+.full-width {
+    grid-column: 1 / -1;
+}
+
+#status {
+    text-align: center;
+    font-size: 0.9rem;
+    color: var(--navy);
+}
+
+#status:empty {
+    display: none;
+}
+
+#status.success {
+    padding: 15px;
+    background: var(--white);
+    border-left: 3px solid var(--gold);
+}
+
+
+/* =================================
+   LOCATION AND FOOTER
+================================= */
+
+.location-section {
+    padding: 85px 0;
+    background: var(--navy);
+    color: var(--white);
+    text-align: center;
+}
+
+.location-section h2 {
+    color: var(--white);
+}
+
+.location-section .eyebrow {
+    color: var(--gold-light);
+}
+
+.location-section .section-heading p:not(.eyebrow) {
+    color: var(--white);
+}
+
+.map-container {
+    border: 3px solid var(--gold);
+    background: var(--cream);
+    overflow: hidden;
+}
+
+.map-container iframe {
+    display: block;
+    width: 100%;
+    height: 380px;
+    border: 0;
+}
+
+.map-button {
+    margin-top: 25px;
+}
+
+.footer {
+    background: var(--navy-dark);
+    color: var(--white);
+    text-align: center;
+    padding: 50px 20px 30px;
+}
+
+.footer-logo {
+    font-family: var(--heading);
+    color: var(--gold);
+    font-size: 2.5rem;
+    letter-spacing: 6px;
+}
+
+.footer-tagline {
+    color: var(--gold-light);
+    margin-top: 10px;
+    font-size: 0.9rem;
+}
+
+.footer-line {
+    width: min(500px, 90%);
+    height: 1px;
+    background: #c5a05950;
+    margin: 30px auto 20px;
+}
+
+.sample-label {
+    font-size: 0.75rem;
+    color: #b8bfcb;
+    letter-spacing: 1px;
+}
+
+#back-top {
+    position: fixed;
+    right: 22px;
+    bottom: 22px;
+    width: 45px;
+    height: 45px;
+    border: 1px solid var(--gold);
+    background: var(--navy);
+    color: var(--gold);
+    font-size: 1.4rem;
+    z-index: 900;
+    opacity: 0;
+    visibility: hidden;
+    transition: 0.3s;
+}
+
+#back-top.visible {
+    opacity: 1;
+    visibility: visible;
+}
+
+
+/* =================================
+   SCROLL ANIMATIONS
+================================= */
+
+.js .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease,
+                transform 0.8s ease;
+}
+
+.js .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+/* =================================
+   TABLET RESPONSIVENESS
+================================= */
+
+@media (max-width: 1100px) {
+
+    .nav-container {
+        flex-wrap: wrap;
+        gap: 15px;
+        padding: 15px 0;
+    }
+
+    .mobile-toggle {
+        display: block;
+        order: 3;
+    }
+
+    .languages {
+        margin-left: auto;
+    }
+
+    nav {
+        display: none;
+        width: 100%;
+        order: 4;
+        flex-direction: column;
+        align-items: stretch;
+        padding: 15px 0;
+        gap: 15px;
+    }
+
+    nav.open {
+        display: flex;
+    }
+
+    nav a {
+        padding: 8px 0;
+    }
+
+    nav .nav-book {
+        text-align: center;
+    }
+
+    .about-grid {
+        gap: 45px;
+    }
+
+    .dishes-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+
+/* =================================
+   MOBILE RESPONSIVENESS
+================================= */
+
+@media (max-width: 650px) {
+
+    .section {
+        padding: 65px 0;
+    }
+
+    .hero {
+        min-height: 78svh;
+        padding: 75px 20px;
+    }
+
+    .hero h1 {
+        font-size: 3.7rem;
+    }
+
+    .hero .eyebrow {
+        font-size: 0.65rem;
+        letter-spacing: 2px;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+        align-items: stretch;
+        max-width: 300px;
+        margin: auto;
+    }
+
+    .about-grid {
+        grid-template-columns: 1fr;
+        gap: 45px;
+    }
+
+    .about-image {
+        margin-right: 12px;
+    }
+
+    .about-image img {
+        height: 330px;
+    }
+
+    .about-content {
+        text-align: center;
+    }
+
+    .gold-line {
+        margin: 25px auto;
+    }
+
+    .dishes-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .dish-image {
+        height: 250px;
+    }
+
+    .filters {
+        gap: 8px;
+    }
+
+    .filters button {
+        padding: 9px 15px;
+        font-size: 0.78rem;
+    }
+
+    .booking-form {
+        grid-template-columns: 1fr;
+        padding: 22px;
+    }
+
+    .events {
+        min-height: 480px;
+        padding: 70px 20px;
+    }
+
+    .map-container iframe {
+        height: 280px;
+    }
+
+    .pattern-divider {
+        letter-spacing: 7px;
+    }
+
+    .logo-name {
+        font-size: 1.7rem;
+    }
+
+    .logo-subtitle {
+        font-size: 0.5rem;
+    }
+
+    .nav-container {
+        gap: 8px;
+    }
+
+    .languages button {
+        padding: 5px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+
+    .js .reveal {
+        opacity: 1;
+        transform: none;
+    }
+}
